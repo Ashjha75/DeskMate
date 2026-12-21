@@ -17,12 +17,13 @@ spring:
       lifecycle-management: start-only
 
   ai:
-    anthropic:
+    openai:
       # No default on purpose: the app fails fast if the key is missing.
-      api-key: ${ANTHROPIC_API_KEY}
+      api-key: ${OPENAI_API_KEY}
       chat:
-        # Pin the model so behaviour doesn't change under you. Cheap for dev.
-        model: claude-haiku-4-5
+        options:
+          # Pin the model so behaviour doesn't change under you. Affordable for development.
+          model: ${OPENAI_MODEL:gpt-4o-mini}
 
 management:
   endpoints:

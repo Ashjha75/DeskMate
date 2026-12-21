@@ -65,10 +65,10 @@
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
 
-        <!-- AI: Claude through the Anthropic API in dev (Bedrock in prod, Phase 11) -->
+        <!-- AI: OpenAI API in development -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-starter-model-anthropic</artifactId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
         </dependency>
 
         <!-- Starts compose.yaml when the app runs locally; skipped in tests by default -->

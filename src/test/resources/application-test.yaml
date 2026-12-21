@@ -2,6 +2,6 @@
 # silently replace the main one on the classpath.
 spring:
   ai:
-    anthropic:
+    openai:
       # Tests never call the model, so they need no real key (and CI has none).
       api-key: test-key-not-used

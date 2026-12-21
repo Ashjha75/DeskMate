@@ -5,9 +5,8 @@ A multi-tenant AI helpdesk built with Spring Boot 4.2 and Spring AI 2.1. This is
 ## Prerequisites
 
 - JDK 25
-- Docker (Docker Desktop or Docker Engine with Compose v2)
-- Maven 3.9+ (or IntelliJ's bundled Maven)
-- An Anthropic API key
+- Docker Desktop or Docker Engine with Compose v2, running
+- An OpenAI API key (needed to run the AI features)
 
 ## First-time setup
 
@@ -16,17 +15,18 @@ git clone https://github.com/Ashjha75/DeskMate.git
 cd DeskMate
 git checkout dev_v1
 
-cp .env.example .env          # then put your key in .env
-mvn -N wrapper:wrapper        # once: adds ./mvnw so everyone builds with the same Maven version
+cp .env.example .env          # then add your OpenAI key to .env
 ```
 
-Commit the generated `mvnw`, `mvnw.cmd` and `.mvn/` folder.
+In PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Put your key in `OPENAI_API_KEY`; `OPENAI_MODEL` defaults to `gpt-4o-mini`. The Maven wrapper is included, so a separate Maven installation is not needed.
 
 ## Run locally
 
 ```bash
 ./mvnw spring-boot:run
 ```
+
+On Windows PowerShell, run `.\mvnw.cmd spring-boot:run`.
 
 Spring Boot starts `compose.yaml` for you: Postgres with pgvector, Redis, and Keycloak on http://localhost:8180. The containers keep running between app restarts. Stop them with `docker compose down`.
 
@@ -43,6 +43,8 @@ Expect `"status":"UP"`, with `db` and `redis` listed as components.
 ```bash
 ./mvnw test
 ```
+
+On Windows PowerShell, run `.\mvnw.cmd test`.
 
 Tests use Testcontainers, not `compose.yaml`, and need no API key.
 
