@@ -48,6 +48,10 @@ On Windows PowerShell, run `.\mvnw.cmd test`.
 
 Tests use Testcontainers, not `compose.yaml`, and need no API key.
 
+## Docs
+
+Course syllabus and project docs live in [`docs/`](docs/README.md).
+
 ## Layout
 
 | Package | Responsibility |
