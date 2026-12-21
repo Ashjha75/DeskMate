@@ -1,0 +1,7 @@
+# Profile file, not application.yaml: a test-side application.yaml would
+# silently replace the main one on the classpath.
+spring:
+  ai:
+    anthropic:
+      # Tests never call the model, so they need no real key (and CI has none).
+      api-key: test-key-not-used

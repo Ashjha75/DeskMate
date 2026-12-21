@@ -1,0 +1,36 @@
+# Local development stack. Spring Boot starts it automatically when you run the app
+# (spring-boot-docker-compose). Tests do not use it: they use Testcontainers.
+#
+# Postgres and Redis publish random host ports, so they never clash with anything
+# already installed on your machine. Boot discovers the ports itself.
+# To connect a DB tool: `docker compose port postgres 5432`
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: deskmate
+      POSTGRES_USER: deskmate
+      POSTGRES_PASSWORD: deskmate   # local only, never reused anywhere else
+    ports:
+      - "5432"
+    labels:
+      # Custom image name, so tell Boot it is a Postgres database
+      org.springframework.boot.service-connection: postgres
+
+  redis:
+    image: redis:8
+    ports:
+      - "6379"
+
+  # Identity provider for OAuth2 / JWT. Configured in Lesson 0.3.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6.1   # check quay.io for a newer 26.x release
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin     # local only
+    ports:
+      - "8180:8080"   # admin console: http://localhost:8180
+    labels:
+      # Boot has no service connection for Keycloak: leave it to us
+      org.springframework.boot.ignore: true

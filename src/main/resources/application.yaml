@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: deskmate
+
+  # Local secrets live in .env (git-ignored). See .env.example.
+  config:
+    import: optional:file:.env[.properties]
+
+  # Model calls block for seconds: virtual threads make that cheap.
+  threads:
+    virtual:
+      enabled: true
+
+  # Keep containers running between app restarts (faster dev loop).
+  docker:
+    compose:
+      lifecycle-management: start-only
+
+  ai:
+    anthropic:
+      # No default on purpose: the app fails fast if the key is missing.
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        # Pin the model so behaviour doesn't change under you. Cheap for dev.
+        model: claude-haiku-4-5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-components: always
